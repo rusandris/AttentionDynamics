@@ -16,7 +16,7 @@ Ns = [300] #[20,30,50,75] #[10,200,300] #[100,200,300]
 #g_rel_values = [4.456843049327354,2000/299] #[2.0, 3.0, 4.456843049327354, 5.0, 2000/299] #[2.0,3.0] #4.0 # 1/(\epsilon * (N-1)) is the same for all systems 
 #read B2,B4 levels from pre-generated file
 params_phase_diag_wg = readdlm("../../data/parameters/alpha_rp=rc_article/params_w_g.txt")
-g_rel_values = [params_phase_diag_wg[:,end][end]] 
+g_rel_values = [params_phase_diag_wg[:,end][1]] 
 
 #original parameter values 
 K = 1.0;r=10;α0 = 0.005;
