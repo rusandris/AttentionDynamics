@@ -4,7 +4,7 @@ using StatsBase
 using AttentionDynamics
 import FractalDimensions: linreg
 using LinearAlgebra
-using CurveFit
+using LsqFit
 cd(@__DIR__)
 
 #-------------------------combine chart lifetime distributions---------------------------------
@@ -187,10 +187,10 @@ pl_main = plot(pl_distribs_N10, pl_distribs_N300,
 
 #----------------------------save plots---------------------------------------
 
-savedir_pl_root = "../../paper_figs/"
+savedir_pl_root = "../../paper_figs_pdf/"
 savedir_pl = savedir_pl_root 
 mkpath(savedir_pl)
-savefig(pl_main, savedir_pl * "chart_lifetime_distributions_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_main.png")
-savefig(pl_sup, savedir_pl * "chart_lifetime_distributions_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_sup.png")
+savefig(pl_main, savedir_pl * "chart_lifetime_distributions_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_main.pdf")
+savefig(pl_sup, savedir_pl * "chart_lifetime_distributions_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_sup.pdf")
 #savefig(pl_histN300, savedir_pl * "lifetime_chart_distribs_linhists_orig_params_k$(k)_T$(T)_N300_Δt=0.02_T1000_Ttr2000_C34.png")
 #savefig(pl_histN10, savedir_pl * "lifetime_chart_distribs_linhists_orig_params_k$(k)_T$(T)_N10_Δt=0.02_T1000_Ttr2000_C34.png")

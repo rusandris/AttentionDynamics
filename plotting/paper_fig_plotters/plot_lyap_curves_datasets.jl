@@ -5,6 +5,10 @@ using CSV,DataFrames
 cd(@__DIR__)
 
 include("../../scripts/new/load_dataset_param_examples.jl")
+include("defaults.jl")
+
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 
 src_dir_root = "../../data/lyapcurves_datasets_allparams_T500_res100/"
 src_files = readdir(src_dir_root) #filter(f->!(isfile(f)),src_dir_root .* readdir(src_dir_root))
@@ -131,4 +135,4 @@ annotate!(pl_lyapcurves[1],-0.1, 13.0, text(L"(a)", :gray10, :center, annot_size
 annotate!(pl_lyapcurves[2], -0.005, 33.5, text(L"(b)", :gray10, :center, annot_size))
 
 #lens!(pl_lyapcurves,[0.0,0.07], [0.0, 35.0], inset = (1, bbox(0.5, 0.35, 0.45, 0.45)))
-savefig(pl_lyapcurves,"../../paper_figs/lyapcurves_dataset_params_all_maxima_T_Ttr500.png")
+savefig(pl_lyapcurves,figs_dir*"lyapcurves_dataset_params_all_maxima_T_Ttr500.pdf")

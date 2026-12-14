@@ -13,7 +13,8 @@ include("defaults.jl")
 R_squared(resid,y) = 1 - sum(resid .^ 2) / sum( ( y .- mean(y) ) .^2)    
 R_squared_check(sol,y) = 1 - rss(sol;weighted=false)/ (var(y;corrected=false)*length(y))
 
-figs_dir = "../../paper_figs/"
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 
 #path to lifetimes
 data_dir_lt_root = "../../data/lifetimes_precomp_N300/lifetimes_rcurve_allvalues_B24_change_r_Δt0.02_T1000_Ttr2000_k10/"
@@ -314,8 +315,8 @@ pl_distribs_part
 
 CSV.write("../../data/distrib_data_14rval_deltat2_raw_bins_counts.csv",distr_df)
 
-savefig(pl_distribs,figs_dir*"lifetime_distributions_and_quad_params_B2_to_B4_rcurve_charting_time_$(Δt_chart).png")
-savefig(pl_distribs_part,figs_dir*"lifetime_distributions_and_quad_params_only_B2_and_B4_rcurve_charting_time_$(Δt_chart).png")
+savefig(pl_distribs,figs_dir*"lifetime_distributions_and_quad_params_B2_to_B4_rcurve_charting_time_$(Δt_chart).pdf")
+savefig(pl_distribs_part,figs_dir*"lifetime_distributions_and_quad_params_only_B2_and_B4_rcurve_charting_time_$(Δt_chart).pdf")
 
 #plot fit goodness
 pl_fitgood = plot(rs[1:(end-1)], R2_vals[1:(end-1)], markershape=:circle, 
@@ -388,7 +389,7 @@ plot_B3 && plot!([rs[end]] * Δt_chart, [q1s[end]], st=:scatter,markershape = :u
 plot!([rs[1] * Δt_chart], [q1s[1]], st=:scatter,markershape = :rect, mc=:purple, ms=ms_over, label="")
 
 
-savefig(pl_bfit_Tx,figs_dir*"fit_parameters_q1_q2_B2_to_B4_rcurve_charting_time_$(Δt_chart).png")
+savefig(pl_bfit_Tx,figs_dir*"fit_parameters_q1_q2_B2_to_B4_rcurve_charting_time_$(Δt_chart).pdf")
 
 #=
 #add inset to left panel 
@@ -443,4 +444,4 @@ annotate!(pl_distfit_sup[1], 0.05, 0.8, text(L"(a)", :gray10, :center, annot_siz
 annotate!(pl_distfit_sup[3], 2.0, 24.5, text(L"(b)", :gray10, :center, annot_size))
 annotate!(pl_distfit_sup[1], 1.68, 0.5, text(L"r", :gray10, :center, annot_size)) #colorbar label
 
-savefig(pl_distfit_sup,figs_dir*"lifetime_distributions_and_quad_params_B2_to_B4_change_r_charting_time_$(Δt_chart).png")
+savefig(pl_distfit_sup,figs_dir*"lifetime_distributions_and_quad_params_B2_to_B4_change_r_charting_time_$(Δt_chart).pdf")

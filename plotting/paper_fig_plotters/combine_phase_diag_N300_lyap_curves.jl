@@ -1,8 +1,10 @@
 include("plot_phase_diag_N300.jl")
 include("plot_lyap_curves_largesys.jl")
 
-#add inset to phase diag 
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 
+#add inset to phase diag 
 plot!(pl_phase_diag,ws_r, Λs_r, inset = (1, bbox(0.65,0.05,0.3,0.3)), subplot = 3, 
     lc=:gray10, ls=:dot, ylims=(2,9), ylabel=L"\Lambda",yticks=[3,6,9],xticks=[0.5,0.35,0.2],
         xlabel=L"w", guidefontsize=25,label="",lw=2,xlims=(0.15,0.5))
@@ -27,7 +29,7 @@ annotate!(pl_fig2[1], -0.14, 11.4, text(L"(a)", :gray10, :right, annot_size))
 annotate!(pl_fig2[4], -0.1, 10.2, text(L"(b)", :gray10, :right, annot_size))
 
 
-savefig(pl_fig2,"../../paper_figs/phase_diag_N300_Ttrmax_500_times_scaled_lyap_curves_inset.png")
+savefig(pl_fig2,figs_dir*"phase_diag_N300_Ttrmax_500_times_scaled_lyap_curves_inset.pdf")
 
 #combine phase diag with lyap curves and data sets
 l3 = (1,3) 
@@ -45,4 +47,4 @@ annotate!(pl_fig2_v2[1], -0.14, 11.4, text(L"(a)", :gray10, :right, annot_size))
 annotate!(pl_fig2_v2[4], -0.1, 10.2, text(L"(b)", :gray10, :right, annot_size))
 annotate!(pl_fig2_v2[5], -0.04, 1e5, text(L"(c)", :gray10, :right, annot_size))
 
-savefig(pl_fig2_v2,"../../paper_figs/phase_diag_N300_Ttrmax_500_times_scaled_lyap_curves_inset_datasets.png")
+savefig(pl_fig2_v2,figs_dir*"phase_diag_N300_Ttrmax_500_times_scaled_lyap_curves_inset_datasets.pdf")

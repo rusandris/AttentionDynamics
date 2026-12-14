@@ -7,7 +7,9 @@ using Plots,LaTeXStrings
 cd(@__DIR__)
 include("defaults.jl")
 logocolors = Colors.JULIA_LOGO_COLORS
-figs_dir = "./poster_figs/"
+
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 
 #read attractor finding results
 data_dir = "../../data/attractor_finding/nr_attractors_cumulative_avg/"
@@ -41,7 +43,7 @@ plot!(pl_atr,ylims=(1,40),xlims=(1,50),yticks=[1,10],yaxis=:log,tickfontsize=tic
 plot!(size=(800,700))
 
 
-savefig(pl_atr,figs_dir*"system_multistability_nr_attractors.png")
+savefig(pl_atr,figs_dir*"system_multistability_nr_attractors.pdf")
 #=
 data_dir = "./attractor_finding/" 
 mkpath(data_dir)

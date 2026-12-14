@@ -1,7 +1,7 @@
 using DelimitedFiles
 using Plots, LaTeXStrings
 using StatsBase
-using AttentionDynamics
+using LsqFit
 using LinearAlgebra
 using DataFrames
 cd(@__DIR__)

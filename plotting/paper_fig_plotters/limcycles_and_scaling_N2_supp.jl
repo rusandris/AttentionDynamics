@@ -12,13 +12,6 @@ include("limcycles_N2_supp.jl")
 #scaling 
 include("scaling_laws_supp.jl")
 
-#combine plots generated from the scripts
-#l = @layout [a{0.8w} [grid(2,1)] ]
-#l = (2,4)
-#l = [a{0.2w} a{0.2w} a{0.2w}; a{0.2w} a{0.2w} a{0.2w}];
-#l = @layout [ grid(2,3) a{1.0h,0.3w}]
-l = grid(2,4)
-
 #add fig label annotations 
 
 #top row
@@ -37,9 +30,9 @@ annotate!(pl_clinic, -3.5, 2.7, text(L"(h)", :gray10, :center, 18))
 
 pl = plot(plots_limc[1:3]..., pl_hopf,
     plots_limc[4:6]..., pl_clinic,
-    layout=l, size=(1600, 600), legend_columns=-1,
+    layout=(2,4), size=(1600, 600), legend_columns=-1,
     tickfontsize=12, guidefontsize=18, bottom_margin=10Plots.mm, 
     legendfontsize=15, dpi=300, left_margin=10Plots.mm)
 
-figs_dir = "../../paper_figs/"
-savefig(pl, figs_dir * "limitcycles_distance_to_fixedpoints_scaling_N2_g5.png")
+figs_dir = "../../paper_figs_pdf/"
+savefig(pl, figs_dir * "limitcycles_distance_to_fixedpoints_scaling_N2_g5.pdf")

@@ -11,18 +11,21 @@ include("defaults.jl")
 #cont_dir = "../../bifkit_data_gN5_210/"
 #cont_dir = "../../bifkit_data_gN5/"
 
-od_dir = "../../data/orbit_diagram_data_gN5/"
-cont_dir = "../../data/bifkit_data_g5/"
+#data src dirs
+od_dir = "../../data/orbit_diagram_results/orbit_diagram_data_gN5/"
+cont_dir = "../../data/bifkit_continuation_results/test_reprod/bifkit_data_gN5_210/"
 
-#create dir for figs
-figs_dir = "../../paper_figs/"
+#create dir for output figs
+figs_dir = "../../paper_figs_reproduced/from_reproduced_data/"
 mkpath(figs_dir)
 
-#saved params
+#read saved params: systems sizes Ns, g/(N-1)
 global_params = readdlm(cont_dir*"global_params_Ns_g.txt")
 Ns = Int.(global_params[1:end-1])
 gval_phase_diag = global_params[end]
 
+
+#----------------------plotter params---------------------
 #xlims=(0.5,0.65)
 xlims_pl=(0.18,0.4)
 plot_srate = 1
@@ -36,8 +39,10 @@ reduced_margin_side = -2Plots.mm
 ms_bp = 5 
 annotation_size = 12
 
+#------------plot for all system sizes----------------
 for (i,N) in enumerate(Ns)
 
+    #separate 
     od_lyap_files_N = od_lyap_files[findall(f -> occursin("N$N",f),od_lyap_files)]
     od_file = od_lyap_files_N[findfirst(f -> occursin("od",f),od_lyap_files_N)]
 
@@ -46,12 +51,14 @@ for (i,N) in enumerate(Ns)
 
     ps = od_data[1,:]   
     od = od_data[2:end,:]
+    @show size(ps),size(od)
 
     #critical values
     g = gval_phase_diag * (N-1)
     wc1 = (N-1)/g
     wc2 = (N-1)/N
 
+    #plot od
     pl = plot_orbit_diagram(ps,od;OD_DEFAULTS...,ma=0.6,ms=0.8,
         ylabel="",xlims=xlims_pl,widen=true,
         xformatter=:none,xlabel="",ylims=ylims_od[i],
@@ -69,7 +76,6 @@ end
 pl_od=plot(plots_od...,layout=(1,length(Ns)));
 
 #----------------plot each branch of periodic orbits---------------------
-
 contres_files = readdir(cont_dir)
 yticks_bif = [[0.0:2.0:8.0;],[0.0:6.0:12.0;],[0:5:25;]]
 branch_plots = []
@@ -264,7 +270,7 @@ for (i,N) in enumerate(Ns)
         ylims=ylims_floq,xlims=xlims_pl,ms=1, lw=2,
         legend_columns=2,legend=:bottomright,
         lc=:gray50,markerstrokewidth=0.0,label=L"\mu_i",DEFAULTS...,
-        yformatter=:auto,tickfontsize=tick_fontsize+3,xticks=[0.3,0.4],
+        yformatter=:auto,tickfontsize=tick_fontsize+3,xticks=[0.2,0.3,0.4],
         legendfontsize = 10)
 
     plot!(params,realparts[:,2:end],label="",lc=:gray50)
@@ -285,68 +291,27 @@ for (i,N) in enumerate(Ns)
     #annotations
     if i == 1 
         #annotate!(0.3, 4.0 , text("limit cycles", :gray10, :center, annotation_size))
-        annotate!(wc1, -1.3, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
+        annotate!(wc1, -1.9, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
     elseif i == 2
         #annotate!(0.35, 0.3 , text("shorter chaotic \n transients", :gray10, :center, annotation_size-5))
-        annotate!(wc1, -1.3, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
+        annotate!(wc1, -1.9, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
     elseif i == 3
         #annotate!(0.37, 0.3 , text("longer chaotic \n transients", :gray10, :center, annotation_size-5))
-        annotate!(wc1, -1.3, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
+        annotate!(wc1, -1.9, text(L"w_{\mathrm{c}}", :gray10, :center, 16))
     end
 
     push!(plots_maxfloq,pl_maxfloq)
 
-
-
 end
 
-#l = @layout [a{0.5h}; b{0.25h}; c{0.25h} ]
-
-
-
-#=
-
-#plot transient lifetimes 
-
-tr_data_dir = "../../data/transient_lifetimes/"
-transient_lifetime_files = readdir(tr_data_dir)
-plots_trs = []
-ylims_trs = (0,1800)
-
-for (i,N) in enumerate(Ns[end:end])
-    trs_file_N = transient_lifetime_files[findall(f -> occursin("N$N",f),transient_lifetime_files)][1]
-    @show trs_file_N
-    transient_data = readdlm(tr_data_dir*trs_file_N) 
-    ws = readdlm(tr_data_dir*"w_values.txt")
-    transient_avgs = transient_data[:,1]
-
-    pl = plot(log10.(reverse(ws)),reverse(log10.(transient_avgs));
-        xlabel=L"w",ylabel="",xformatter=:auto,
-        guidefontsize=guide_fontsize,widen=true,
-        ms=1, lw=2,
-        legend_columns=2,legend=false,
-        lc=:gray10,markerstrokewidth=0.0,DEFAULTS...,
-        yformatter=:auto,tickfontsize=tick_fontsize+3)
-
-    #i == 1 && ylabel!(pl,L"\langle \tau \rangle")
-
-
-    #vline!([0.2],ls=:dash,lc=:gray10,lw=2,label="")
-    push!(plots_trs,pl)
-
-end
-#pl_trs = plot(plots_trs...,layout=(1,length(Ns)))#bottom_margin=reduced_bottom_margin)
-=#
-
-pl = plot(plots_od...,branch_plots...,plots_maxfloq...,layout=(3,3),size=(700,400),
+pl_bifN310 = plot(plots_od...,branch_plots...,plots_maxfloq...,layout=(3,3),size=(700,400),
     dpi=300)
 
 #add plot label annotation 
-annotate!(pl[1], 0.11, 1.3, text(L"(b)", :gray10, :center, 18))
-
+#annotate!(pl_bifN310[1], 0.11, 1.3, text(L"(b)", :gray10, :center, 18))
 
 #pl = plot(pl_od,pl_bif,pl_floq,layout=(3,1),size=(1000,500),dpi=300,left_margin=7Plots.mm,bottom_margin=7Plots.mm)
 #savefig(pl,"../../continuation_test_maxreal.png")
 
-#savefig(pl,figs_dir*"continuation_results_bif_floq_lyap_trans_od_Ttr20000_noreinit_g5_N310_test.png")
+savefig(pl_bifN310,figs_dir*"continuation_results_bif_floq_lyap_trans_od_Ttr20000_noreinit_g5_N310_test.png")
 

@@ -13,7 +13,8 @@ logocolors = Colors.JULIA_LOGO_COLORS
 
 #--------------read lyaps--------------------
 N = 10
-figs_dir = "../../paper_figs/"
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 #data_dir = "../../data/phasediag_data_N10_extended_d0_1.0e-9_ut1e-6/"
 #data_dir = "../../data/phasediag_data_N10_extended3_80x80/"
 data_dir = "../../data/phasediag_data_N10_extended5_80x80/"
@@ -32,7 +33,7 @@ pl_lyaps = plot_phase_diagram(lyap_vals, ws_phasediag, gs_phasediag, N;
     critical_curve_colors=[:gray10,:gray10],
     critical_curve_lines=[:dash, :dot],
     HEATMAP_DEFAULTS...,
-    ylabel=L"y",clims=(-1,1), #ylabel=L"1/(T_x(N-1))"
+    ylabel=L"y",clims=(-0.7,0.7), #ylabel=L"1/(T_x(N-1))"
     right_margin=6Plots.mm,
     left_margin=6Plots.mm,
     plot_critical_curve=true,
@@ -185,4 +186,4 @@ annotate!(pl_phase_diag,1.08, 10.5, text(L"\Lambda", :gray10, :center, annot_siz
 
 
 
-savefig(pl_phase_diag, figs_dir * "N10_phasediagram_extended5_80x80_filled_Ttr_10000_" * "labeled_horizontal_alpha_curve_article_params.png")
+savefig(pl_phase_diag, figs_dir * "N10_phasediagram_extended5_80x80_filled_Ttr_10000_" * "labeled_horizontal_alpha_curve_article_params.pdf")

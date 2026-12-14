@@ -8,6 +8,9 @@ using CurveFit
 using LsqFit
 cd(@__DIR__)
 
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
+
 #-------------------------combine chart lifetime distributions---------------------------------
 
 include("combine_chart_lifetime_distributions.jl")
@@ -28,7 +31,7 @@ l = @layout [a{0.3h} b{0.3h}; grid(4, 1) grid(4, 1)]
 pl_dist_ts = plot(pl_distribs_N10, pl_distribs_N300, plots_ts_N10..., plots_ts_N300...; 
     layout=l, size=(1200, 1000),left_margin=5Plots.mm,legendfontsize=17)
 
-savefig(pl_dist_ts, savedir_pl * "chart_lifetime_distributions_and_timeseries_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_main_plus.png")
+savefig(pl_dist_ts, figs_dir * "chart_lifetime_distributions_and_timeseries_N10_N300_orig_params_diff_chart_times_Δt=0.02_T1000_Ttr2000_main_plus.pdf")
 
 
 #add one more fig only with B2 and B4 (N=300)
@@ -41,7 +44,7 @@ pl_ts_B2B4 = plot(plots_ts_N300[2],plots_ts_N300[4],layout=(2,1),size=(1400,400)
     ylabel=L"L_i",left_margin=10Plots.mm,bottom_margin=12Plots.mm,dpi=300)
 
 
-savefig(pl_ts_B2B4,"../../paper_figs/timeseries_B2B4_illustration.png")
+savefig(pl_ts_B2B4,figs_dir*"timeseries_B2B4_illustration.png")
 
 #side-by-side
 pl_B2_sbs = deepcopy(plots_ts_N300[2])
@@ -63,4 +66,4 @@ pl_ts_B2B4_sbs = plot(pl_B2_sbs,pl_B4_sbs,layout=(1,2),size=(1400,300),
     xlabel=L"t_L",left_margin=12Plots.mm,bottom_margin=14Plots.mm,top_margin=8Plots.mm,dpi=300)
 
 
-savefig(pl_ts_B2B4_sbs,"../../paper_figs/timeseries_B2B4_illustration_sbs.png")
+savefig(pl_ts_B2B4_sbs,figs_dir*"timeseries_B2B4_illustration_sbs.png")

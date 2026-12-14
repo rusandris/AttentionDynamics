@@ -149,7 +149,7 @@ push!(plots_limc, pl_proj)
 pl_limc = plot(plots_limc..., layout=(2, 3), size=(1200, 600), legend_columns=-1,
 tickfontsize=10,guidefontsize = 18, bottom_margin=5Plots.mm, legendfontsize=15, dpi=300)
 
-figs_dir = "../../paper_figs/"
+#figs_dir = "../../paper_figs/"
 #savefig(pl_limc, figs_dir * "distance_to_fixedpoints_N2_g5.png")
 
 #plot!(pl_ts,pl_d,layout=(2,1),size=(400,600),

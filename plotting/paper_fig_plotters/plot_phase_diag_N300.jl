@@ -5,6 +5,9 @@ cd(@__DIR__)
 include("defaults.jl")
 include("../../plotting/plot_functions/lyapunov.jl")
 
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
+
 function read_phasediag_data(data_dir_root) 
     
     #read subdirs from root 
@@ -425,6 +428,6 @@ annotate!(pl_fig3_v1[3], -0.1, 17.0*1e2, text(L"(b)", :gray10, :center, annot_si
 #plot!(pl_fig3_v1[3],right_margin=6Plots.mm) #adjust right margin
 
 
-savefig(pl_fig3_v1,"../../paper_figs/phase_diag_N300_Ttrmax_500_times_scaled_all_data_curves_log_yscale_revised.png")
+savefig(pl_fig3_v1,figs_dir*"phase_diag_N300_Ttrmax_500_times_scaled_all_data_curves_log_yscale_revised.pdf")
 
 

@@ -2,6 +2,9 @@ using Plots, LaTeXStrings
 using DelimitedFiles
 cd(@__DIR__)
 
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
+
 #-------------------------------N=10(LY)------------------------------------
 
 datadir_traj_root = "../../data/trajs_precomp_orig_N10/"
@@ -126,7 +129,7 @@ pl_log300 = plot(pl_N300, yscale=:log10, ylabel="", ylims=(1e-10, 1e2),
 pl_linlog300 = plot(pl_N300, pl_log300, layout=(1, 2), size=(2000, 1200), bottom_margin=5Plots.mm,
     left_margin=10Plots.mm, dpi=300)
 
-savefig(pl_linlog300, "../../paper_figs/timeseries_examplesB1B2B3B4_N300_T1000_Ttr2000_Δt0.02_side-by-side_linlog.png")
+savefig(pl_linlog300, figs_dir*"timeseries_examplesB1B2B3B4_N300_T1000_Ttr2000_Δt0.02_side-by-side_linlog.pdf")
 
 #N10 plots
 
@@ -151,9 +154,9 @@ pl_linN10_N300 = plot(pl_N10, pl_N300, layout=(1, 2), size=(2000, 1200), bottom_
 pl_logN10_N300 = plot(pl_logN10, pl_logN300, layout=(1, 2), size=(2000, 1200), bottom_margin=5Plots.mm,
     left_margin=10Plots.mm,  dpi=300)
 
-savefig(pl_linN10_N300, "../../paper_figs/timeseries_examplesB1B2B3B4_N10_N300_T1000_Ttr2000_Δt0.02_side-by-side_lin.png")
-savefig(pl_linN10_N300, "../../paper_figs/timeseries_examplesB1B2B3B4_N10_T1000_Ttr2000_Δt0.02_side-by-side_lin.png")
-savefig(pl_logN10_N300, "../../paper_figs/timeseries_examplesB1B2B3B4_N10_T1000_Ttr2000_Δt0.02_side-by-side_log.png")
+savefig(pl_linN10_N300, figs_dir*"timeseries_examplesB1B2B3B4_N10_N300_T1000_Ttr2000_Δt0.02_side-by-side_lin.pdf")
+savefig(pl_linN10_N300, figs_dir*"timeseries_examplesB1B2B3B4_N10_T1000_Ttr2000_Δt0.02_side-by-side_lin.pdf")
+savefig(pl_logN10_N300, figs_dir*"timeseries_examplesB1B2B3B4_N10_T1000_Ttr2000_Δt0.02_side-by-side_log.pdf")
 
 
 #savefig(pl,"../../paper_figs/timeseries_timescales_N10_T_Ttr_N300_N300_T1000_Ttr2000_Δt0.02_side-by-side.png")
