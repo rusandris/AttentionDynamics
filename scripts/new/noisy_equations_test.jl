@@ -7,7 +7,8 @@ using DynamicalSystems
 using StatsBase
 cd(@__DIR__)
 
-figs_dir = "../../paper_figs/"
+figs_dir = "../../paper_figs_pdf/"
+mkpath(figs_dir)
 
 T = 100 
 Ttr = 5000
@@ -32,7 +33,7 @@ u0_traj = trajN2[end] #on the attractor
 
 #-------------------------plot------------------------
 #colors = distinguishable_colors(length(σs);lchoices=range(30,50;length=15)) #[:gray80, :gray60, :gray40, :gray20, :gray10, :red]
-colors = range(colorant"gray10", stop=colorant"orange", length=18)[1:6:end] 
+colors = range(colorant"gray10", stop=colorant"orange", length=18)[1:3:end] 
 pl_N2 = plot(; guidefontsize=20, legendfontsize=15, 
     xlabel=L"x_1", ylabel=L"h_1",dpi=300,legend=:topright,
     xlims = (0.0,4.0),ylims = (0.0,4.0));
@@ -105,4 +106,4 @@ pl = plot(pl_N2, pl_N10, size=(800, 300), left_margin=5Plots.mm,
     legend_columns=3)
 
 #savefig(pl,figs_dir*"noisy_equations_same_initcond.png")
-savefig(pl, figs_dir * "noisy_equations_T$(T)_Ttr$(Ttr)_dt=1e-3_initcond_on_attr_black_orange.png")
+savefig(pl, figs_dir * "noisy_equations_T$(T)_Ttr$(Ttr)_dt=1e-3_initcond_on_attr_black_orange.pdf")

@@ -155,6 +155,7 @@ annotate!(pl_esc[3], τ_tr - 155, 20, text(L"x_i", :gray10, :center, 18))
 
 
 #test ftle vs. bennettin for Ap.3
+#=
 ws_test = w_vals[1:5:end]
 lyaps_ftle_avgs = []
 lyaps_ben_avgs = []
@@ -219,3 +220,4 @@ plot(ws_test, lyaps_ftle_avgs, lc=:red,
     legendfontsize=12, guidefontsize=15, tickfontsize=10)
 plot!(ws_test, lyaps_ben_avgs, lc=:gray10, label="Benettin, " * L"T = %$(Δt_ftle)",
     markershape=:circle, mc=:gray10)
+=#
