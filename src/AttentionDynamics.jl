@@ -2,16 +2,10 @@ module AttentionDynamics
 	using DynamicalSystems
 	using SparseArrays
 	using StatsBase
-	using DataStructures
-	using Colors
-	#using Setfield
-	#using BifurcationKit
-	#const BK=BifurcationKit
-	#using DifferentialEquations
 	using LinearAlgebra
 	using DelimitedFiles
-    using Integrals
     using LsqFit
+
 
 	include("map.jl")
 	include("produce_od.jl")
