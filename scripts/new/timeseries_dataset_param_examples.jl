@@ -35,20 +35,20 @@ plot(t,Lt,legend=false,xlabel=L"t",ylabel=L"L(t)",
 
 #move to the right (increase w)
 p_mod_mov = Union{Int64,Float64}[p_const_mov[1:3]...,84.0,α_mov,Int(N_mov)]
-rescaled_params(p_mod_mov...) 
+w_mod,g_mod = rescaled_params(p_mod_mov...)
+y_mod = g_mod / (N_mov-1) 
 ds_mov = create_logtransform_ds(u0_mov,p_mod_mov;diffeq=diffeq) #mov
 traj_mov_mod,t = trajectory(ds_mov, T_mov; Ttr = Ttr_mov)
 lt = Matrix(traj_mov_mod)[:,1:N_mov]
 Lt = exp.(lt)
 
 plot(t,Lt,legend=false,xlabel=L"t",ylabel=L"L(t)",
-    guidefontsize=18,tickfontsize=18,title = L"y=%$(y_mov),w=%$(w_mov)")
-
+    guidefontsize=18,tickfontsize=18,title = L"y=%$(y_mod),w=%$(w_mod)")
 
 #plot and save each selected example param from the fitted datasets 
 dataset_params = [p_const_mov,p_const_pub,p_const_reddit,p_const_trends,p_const_books]
 T = 100 #in LY time 
-Ttr = 5000 ##in LY time
+Ttr = 5000 #in LY time
 plots_ts = []
 for (i,params) in enumerate(dataset_params)
 

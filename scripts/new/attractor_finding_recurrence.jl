@@ -8,9 +8,9 @@ using Plots,LaTeXStrings #,GLMakie
 #plotly()
 cd(@__DIR__)
 include("../../plotting/plot_functions/orbit_diagrams.jl")
-include("../../plotting/defaults.jl")
+include("../../plotting/paper_fig_plotters/defaults.jl")
 include("bif_floq_od_method_parameters.jl")
-figs_dir = "../../paper_figs/"
+figs_dir = "../../paper_figs_reproduced/"
 mkpath(figs_dir)
 
 #parameters from phase diagram 

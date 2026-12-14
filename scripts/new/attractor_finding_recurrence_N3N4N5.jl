@@ -3,6 +3,7 @@ using AttentionDynamics
 using Attractors
 using OrdinaryDiffEq
 using DelimitedFiles
+using StatsBase
 cd(@__DIR__)
 
 #find all limit cycles in sistems of size N=3,4,5

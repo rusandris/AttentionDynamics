@@ -1,5 +1,6 @@
 using Revise
 using BifurcationKit
+const BK=BifurcationKit
 using Plots,LaTeXStrings
 using AttentionDynamics
 using DifferentialEquations
@@ -11,12 +12,12 @@ cd(@__DIR__)
 
 #---------------------parameters--------------------
 Ttr = 200 #transient time 
-T = 20 #saved time
+T = 25 #saved time
 
 #--------------continuation parameters---------------
 w_min = 0.2
 w_cent = 0.3
-w_max = 0.495
+w_max = 0.49
 
 #---------------systems parameters-------------------
 N = 2
@@ -25,7 +26,9 @@ g = 5.0
 wc1 = (N-1)/g
 wc2 = (N-1)/N
 
-cont_dir = "../../data/bifkit_data_g5_N2_trap/"
+#cont_dir = "../../data/bifkit_data_g5_N2_trap/"
+cont_dir = "../../data/bifkit_continuation_results/test_reprod/bifkit_data_gN5_2/"
+
 mkpath(cont_dir)
 
 global_params = [N, g]
@@ -196,6 +199,11 @@ for (i,brpo) in enumerate([brpo1,brpo2])
     end
     writedlm(cont_dir*"contres_po_bifp$(i)_N$N" * ".txt", bifpoints)
 end
+
+#save the two parts of the continuation solution into one file 
+
+writedlm(cont_dir*"contres_po_sols_N2_merged.txt",vcat(reverse(hcat(brpo2.branch.param,brpo2.branch.min,brpo2.branch.max,brpo2.branch.period,brpo2.stable);dims=1),
+                                                            hcat(brpo1.branch.param,brpo1.branch.min,brpo1.branch.max,brpo1.branch.period,brpo1.stable)))
 
 
 #eig info: max of real parts of floquet exps

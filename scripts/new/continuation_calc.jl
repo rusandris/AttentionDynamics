@@ -1,5 +1,6 @@
 using Revise
 using BifurcationKit
+const BK=BifurcationKit
 using Plots,LaTeXStrings
 using AttentionDynamics
 using DifferentialEquations
@@ -9,10 +10,32 @@ using DelimitedFiles
 using ChaosTools
 cd(@__DIR__)
 
-#include standard parameters and init conditions
-#run necessary mkpaths
-include("bif_floq_od_method_parameters.jl")
+#dir for cont result
+cont_dir = "../../data/bifkit_continuation_results/test_reprod/bifkit_data_gN5_210/"  
+mkpath(cont_dir)
 
+#include standard parameters and init conditions
+
+#-----------method parameters------------------
+Ttr = 20000 #transient time 
+T = 5000 #lyapunov time 
+w_min_ratio = 0.9 #w_min/wc_1 for continuation
+w_max_ratio = 0.6 #w_max/wc_2 for continuation
+w_min_ratio_od = 1.005 #w_min/wc_1 for orbit diag
+
+Ns = [3,5,10] 
+
+#select g value from the phase diagram
+#gs_N10 = vec(readdlm("../../plotting/data/N=10.0_gvalues.txt"))
+#gs = gs_N10 ./(10-1)
+#const gval_phase_diag = gs[30]
+#gval_phase_diag = 5.0
+g_rel = 5.0
+global_params = [Ns...,g_rel]
+
+
+#save params that apply to every system size
+writedlm(cont_dir*"global_params_Ns_g.txt",global_params)
 
 isunity(z) = isapprox(real(z),1.0;atol=1e-1) && isapprox(imag(z),0.0;atol=1e-1)
 iszero_approx(z) = isapprox(real(z),0.0;atol=1e-3) && isapprox(imag(z),0.0;atol=1e-3)
@@ -48,10 +71,6 @@ funcs_po = (record_from_solution = (x, p; k...) -> begin
 	end)
 
 #----------define some local parameters------------
-
-#dir for cont result
-#cont_dir = "../../bifkit_data_gN5_210/"  
-#mkpath(cont_dir)
 
 Δt = 1e-2 #lim cycle sol sampling
 dsmax = 0.01 #max step size along bif curve
