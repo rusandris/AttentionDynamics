@@ -8,12 +8,11 @@ cd(@__DIR__)
 
 #--------------IDEA--------------------
 #calc entire phase diagram for N=300, in several parallelized batches 
-#TODO: modify to show for y>10, small parameter region
 Ns = [300] #[20,30,50,75] #[10,200,300] #[100,200,300]
 N = Ns[1]
 #read g_rel values for this batch from file given as CL ARG
 batch_source = ARGS[1]
-g_rel_values = readdlm(batch_source)[2:end]
+g_rel_values = readdlm(batch_source)
 
 #read B2,B4 levels from pre-generated file
 #params_phase_diag_wg = readdlm("../../data/parameters/alpha_rp=rc_article/params_w_g.txt")
@@ -34,8 +33,9 @@ dt = 1e-2
 d0 = 1e-9
 calc_xsys = false
 wstart = 0.01 #[0.65,0.55,0.47] #[0.85,0.8,0.65,0.55,0.47] #0.2
-wstop = 0.4 #0.95 #[0.8,0.75,0.61]  #[0.95,0.92,0.8,0.75,0.61] #0.95
+wstop = 0.95 #0.4 #0.95 #[0.8,0.75,0.61]  #[0.95,0.92,0.8,0.75,0.61] #0.95
 nr_ws = 80 #20 #80 #301 #201
+w_slice = 1:33
 skip =:none #:chaos :fp :none
 
 diffeq = (alg=Tsit5(), dt=dt, dtmax=dtmax, adaptive=true, maxiters=1e15)
@@ -44,10 +44,10 @@ diffeqx = (alg=Tsit5(), dt=1e-3, dtmax=1e-3, adaptive=true, maxiters=1e15)
 #diffeq = (alg=Rodas5(), dt=dt, dtmax=dtmax, adaptive=true, maxiters=1e15)
 #diffeqx = (alg=Rodas5(), dt=1e-3, dtmax=1e-3, adaptive=true, maxiters=1e15)
 #paths, others
-savedir_root = "../../data/phase_diag_N300_extended_highres/" #"../../../../../../data/RESULTS/USERS/rusandris/lyapunovs_effect_size/"
+savedir_root = "../../data/phase_diag_N300_extended_sameres_matched/" #"../../../../../../data/RESULTS/USERS/rusandris/lyapunovs_effect_size/"
 
 #function call
-@time phasediag_lyapcurves(Ns,g_rel_values;wstart=wstart,wstop=wstop,nr_ws=nr_ws,
+@time phasediag_lyapcurves(Ns,g_rel_values;wstart=wstart,wstop=wstop,nr_ws=nr_ws,w_slice=w_slice,
     skip=skip,T_WLC=T_WLC,Ttr_WLC=Ttr_WLC,Ttr_fp=Ttr_fp,log_sys=true,p_L_const = p_L_const,
-    diffeq=diffeq,diffeqx=diffeqx)
+    diffeq=diffeq,diffeqx=diffeqx,savedir_root=savedir_root)
 

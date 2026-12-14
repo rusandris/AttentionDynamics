@@ -76,7 +76,7 @@ function lyapcurve(p,nr_ws;skip=:none,w_stop=Inf,savedir,fname_addition="",T_WLC
 end
 
 #loop over eps params (vertical levels on phase diagram)
-function phasediag_lyapcurves(Ns,g_rel_values;wstart=0.15,wstop=0.4,nr_ws=201,skip=:none,T_WLC=1e3,Ttr_WLC=1e4,Ttr_fp=1e2,T_fp=10,p_L_const = [10,10,0.005],log_sys=false,diffeq=diffeq,diffeqx=diffeqx,calc_xsys=false)
+function phasediag_lyapcurves(Ns,g_rel_values;wstart=0.15,wstop=0.4,nr_ws=201,w_slice=1:nr_ws,savedir_root="./",skip=:none,T_WLC=1e3,Ttr_WLC=1e4,Ttr_fp=1e2,T_fp=10,p_L_const = [10,10,0.005],log_sys=false,diffeq=diffeq,diffeqx=diffeqx,calc_xsys=false)
     g_rel_level_shortened = round.(g_rel_values;digits=2) 
     N = Ns[1]
     K,α0 = p_L_const
@@ -93,13 +93,13 @@ function phasediag_lyapcurves(Ns,g_rel_values;wstart=0.15,wstop=0.4,nr_ws=201,sk
         w_c2 = (N - 1) / N #heteroclinic
  
         #set param sweep intervals
-        w_values = range(wstart,wstop;length=nr_ws) #[w_c1:0.002:w_stop;] #[0.52:0.002:0.8;] #[w_c1:0.002:0.8;]
+	w_values = range(wstart,wstop;length=nr_ws)[w_slice] #[w_c1:0.002:w_stop;] #[0.52:0.002:0.8;] #[w_c1:0.002:0.8;]
         c_start = c_convert.(wstart,r,K,α0,N)
         c_stop = c_convert.(w_values[end],r,K,α0,N)
         #c_values = [1.5:0.01:8.5;]
         c_values = c_convert.(w_values,r,K,α0,N) #same for all system sizes
 
-        savedir = savedir_root * "lyapunovs_phase_diag_L_logsys_$(glevel_short)_scaled_times_dtmax_$(dtmax)/"
+        savedir = savedir_root * "lyapunovs_phase_diag_L_logsys_$(glevel_short)_scaled_times/"
         mkpath(savedir)
        
         
